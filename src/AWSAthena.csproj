@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- ODC now requires net10.0; .NET 8 is deprecated on the ODC platform (OS-ELG-50024) -->
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>AWSAthena</AssemblyName>
+    <RootNamespace>AWSAthena</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- XML doc excluded from ZIP via packaging script -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Version>1.0.0</Version>
+    <Authors>OutSystems</Authors>
+    <Description>AWS Athena External Library for OutSystems Developer Cloud (ODC)</Description>
+    <Copyright>Copyright © OutSystems 2026</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Embed the component icon so ODC can read it from the assembly manifest.
+         Resource name must match IconResourceName in [OSInterface]. -->
+    <EmbeddedResource Include="..\resources\icon.png">
+      <LogicalName>AWSAthena.resources.icon.png</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Allow the test project to access internal members (OdcLimits, CoerceTimeout) -->
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>AWSAthena.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <!-- OutSystems External Library SDK (latest) -->
+    <PackageReference Include="OutSystems.ExternalLibraries.SDK" Version="1.7.0" />
+
+    <!-- AWS SDK for Athena (Core is a transitive dependency of Athena; listed
+         explicitly to pin the version. S3 removed: not used by this library.) -->
+    <PackageReference Include="AWSSDK.Athena" Version="3.7.400.6" />
+    <PackageReference Include="AWSSDK.Core" Version="3.7.400.33" />
+
+    <!-- JSON serialization -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+</Project>
